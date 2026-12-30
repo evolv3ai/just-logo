@@ -62,6 +62,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           <Toaster position='bottom-center' richColors />
         </ThemeProvider>
         <TanStackDevtools
+          eventBusConfig={{ port: 24069 }}
           config={{
             position: 'bottom-right',
           }}

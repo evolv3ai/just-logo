@@ -8,7 +8,9 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 
 const config = defineConfig({
   plugins: [
-    devtools(),
+    // Default port 42069 can fall in the range WSL mirrored networking reserves on Windows.
+    // Keep in sync with eventBusConfig in src/routes/__root.tsx.
+    devtools({ eventBusConfig: { port: 24069 } }),
     nitro(),
     viteTsConfigPaths({
       projects: ['./tsconfig.json'],
